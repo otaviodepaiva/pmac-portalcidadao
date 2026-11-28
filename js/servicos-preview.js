@@ -224,7 +224,7 @@ const serviceLinks = new Map([
   ["CONSULTA PÚBLICA – PPA", "https://www.arraial.rj.gov.br/ppa"],
   [
     "CONTRACHEQUE ONLINE",
-    "https://arraial.egov.modernizacao.com.br/portal/openform.do?sys=PSP&action=openform&formID=8274",
+    "https://loginunico.arraial.rj.gov.br/loginunico/open.do?sys=SLU&sis=ecac",
   ],
   ["DESPESAS", "https://www.fipac.rj.gov.br/despesas_index"],
   ["DIÁRIO OFICIAL ELETÔNICO", "https://old.arraial.rj.gov.br/diarios_oficiais_web"],
@@ -366,19 +366,6 @@ const serviceLinks = new Map([
   ["WEBMAIL SERVIDOR", "https://mail.hostinger.com/"],
 ]);
 
-const serviceCatalogPanels = document.querySelectorAll(
-  ".service-catalog-panel[data-modality]",
-);
-const serviceCatalogSearch = document.getElementById("serviceCatalogSearch");
-
-if (serviceCatalogPanels.length !== 2) {
-  throw new Error("A prévia deve ter menus para serviços on-line e presenciais.");
-}
-
-if (!serviceCatalogSearch) {
-  throw new Error("Não foi possível inicializar a busca compartilhada de serviços.");
-}
-
 const serviceDetailsDialog = document.getElementById("serviceDetailsDialog");
 const serviceDetailsTitle = document.getElementById("serviceDetailsTitle");
 const serviceDetailsContent = document.getElementById("serviceDetailsContent");
@@ -500,25 +487,30 @@ serviceDetailsDialog.addEventListener("click", (event) => {
 function getServiceIcon(name) {
   const serviceName = normalizeServiceSearch(name);
   const iconRules = [
+    [/ouvidoria|e-sic|fala br|audiencia publica/, "fa-comments"],
+    [/apreensao de animais/, "fa-paw"],
+    [/ponto de informacoes turisticas/, "fa-map-location-dot"],
+    [/idac digital|governo digital/, "fa-globe"],
+    [/relatorio|transparencia|consulta publica.*ppa|plano plurianual/, "fa-chart-line"],
+    [/meio[- ]ambiente pesquisa ciencia tecnologia/, "fa-flask"],
+    [/meio[- ]ambiente|ambiental|sustent|fundo municipal de meio/, "fa-leaf"],
     [/concurs|seletiv/, "fa-file-signature"],
-    [/saude|hospital|caps|odontolog|oftalm|policlinica|doencas infecciosas|reabilitacao|cnes|cns/, "fa-heart-pulse"],
-    [/escola|colegio|creche|ciep|letivo|escolar|siseduc|educacao|aluno|ensino/, "fa-graduation-cap"],
-    [/cras|creas|social|suas|renda|beneficio|acolhimento|protecao|cadastro unico|crianca feliz|melhor idade|conselho tutelar|direitos humanos|socioassistencial|familia/, "fa-people-group"],
-    [/meio ambiente|ambiental|sustent|fundo municipal de meio/, "fa-leaf"],
+    [/saude|hospital|pronto socorro|caps|odontolog|oftalm|policlinica|doencas infecciosas|reabilitacao|cnes|cns/, "fa-heart-pulse"],
+    [/escola|colegio|creche|ciep|jardim de infancia|letivo|escolar|siseduc|educacao|aluno|ensino/, "fa-graduation-cap"],
+    [/casa do autista|cras|creas|social|suas|renda|beneficio|acolhimento|protecao|cadastro unico|crianca feliz|melhor idade|conselho tutelar|direitos humanos|socioassistencial|familia/, "fa-people-group"],
     [/cultura|cultural|patrimonio|eventos culturais|oficinas culturais/, "fa-masks-theater"],
     [/compra|licitac|edital|chamamento publico/, "fa-file-signature"],
-    [/transparen/, "fa-chart-line"],
-    [/iptu|itbi|\biss\b|isso para autonomos|taxa|tribut|arrecadacao|receita|despesa|divida ativa|fiscal|loa|ppa|ldo|irrf|acordo|pagamento|nota fiscal/, "fa-coins"],
-    [/certidao|protocolo|processo|emissao|documento|diario oficial/, "fa-file-lines"],
-    [/ouvidoria|e-sic|fala br/, "fa-comments"],
-    [/defesa civil|guarda|apreensao|patrulha|junta militar/, "fa-shield-halved"],
     [/transporte|onibus|mobilidade|veiculo|turismo|comtrans|guarda vida|informacoes turisticas/, "fa-bus"],
-    [/servidor|contracheque|ged|webmail|recursos humanos|administrativo|contabilidade|superintendencia|gabinete|secretaria|coordenadoria|administracao/, "fa-building"],
+    [/defesa civil|guarda|patrulha|junta militar|ordem publica|posturas|fiscalizacao/, "fa-shield-halved"],
+    [/iptu|itbi|\biss\b|isso para autonomos|taxa|tribut|arrecadacao|receita|despesa|divida ativa|fiscal(?!izacao)|loa|ppa|ldo|irrf|acordo|pagamento|nota fiscal/, "fa-coins"],
+    [/cadastro imobiliario|regularizacao fundiaria|urbanismo|habitacao|obras|servicos publicos/, "fa-building"],
+    [/certidao|protocolo|processo|emissao|documento|diario oficial/, "fa-file-lines"],
+    [/e-mail|webmail|email/, "fa-envelope"],
+    [/servidor|contracheque|ged|recursos humanos|administrativo|contabilidade|superintendencia|gabinete|secretaria|coordenadoria|administracao/, "fa-building"],
     [/conselho|camara municipal|prefeitura|municipal|idac|fipac|ipc/, "fa-landmark"],
     [/empreendedor|empresa/, "fa-briefcase"],
     [/pesquisa|ciencia|tecnologia|esporte|lazer/, "fa-flask"],
-    [/informat|relatorio|plano|gestao/, "fa-chart-line"],
-    [/e-mail|webmail|email/, "fa-envelope"],
+    [/informat|plano|gestao/, "fa-chart-line"],
   ];
 
   return (
@@ -526,6 +518,30 @@ function getServiceIcon(name) {
     "fa-clipboard-list"
   );
 }
+
+const serviceIllustrationsByIcon = new Map([
+  ["fa-file-signature", "edital.svg"],
+  ["fa-paw", "animais.svg"],
+  ["fa-map-location-dot", "turismo.svg"],
+  ["fa-globe", "governo-digital.svg"],
+  ["fa-heart-pulse", "saude.svg"],
+  ["fa-graduation-cap", "educacao.svg"],
+  ["fa-people-group", "social.svg"],
+  ["fa-leaf", "ambiente.svg"],
+  ["fa-masks-theater", "cultura.svg"],
+  ["fa-chart-line", "transparencia.svg"],
+  ["fa-coins", "iptu.svg"],
+  ["fa-file-lines", "documentos.svg"],
+  ["fa-comments", "esic.svg"],
+  ["fa-shield-halved", "seguranca.svg"],
+  ["fa-bus", "onibus.svg"],
+  ["fa-building", "administracao.svg"],
+  ["fa-landmark", "prefeitura.svg"],
+  ["fa-briefcase", "empresas.svg"],
+  ["fa-flask", "ciencia.svg"],
+  ["fa-envelope", "email.svg"],
+  ["fa-clipboard-list", "servico.svg"],
+]);
 
 function getServiceIllustration(name) {
   const serviceName = normalizeServiceSearch(name);
@@ -542,96 +558,182 @@ function getServiceIllustration(name) {
     [/protocolo.*cidadao/, "protocolo-cidadao.svg"],
   ];
 
+  const illustration = illustrationRules.find(([pattern]) =>
+    pattern.test(serviceName),
+  )?.[1];
+
+  return illustration ?? serviceIllustrationsByIcon.get(getServiceIcon(name));
+}
+
+function getServiceCategory(name) {
+  const serviceName = normalizeServiceSearch(name);
+  const categoryRules = [
+    [
+      /saude|hospital|caps|odontolog|oftalm|policlinica|doencas infecciosas|reabilitacao|cnes|cns/,
+      "saude",
+    ],
+    [
+      /escola|colegio|creche|ciep|escolar|educacao|siseduc|aluno|ensino|infancia|calendario letivo/,
+      "educacao",
+    ],
+    [
+      /cadastro imobiliario|regularizacao fundiaria|urbanismo|habitacao|obras/,
+      "urbanismo",
+    ],
+    [
+      /cras|creas|social|suas|beneficio|acolhimento|protecao|cadastro unico|crianca feliz|melhor idade|conselho tutelar|direitos humanos|socioassistencial|gira-renda|superintendencia da mulher|superintendencia da juventude/,
+      "assistencia",
+    ],
+    [
+      /cultura|cultural|patrimonio|oficinas|espacos culturais|esporte|lazer|turisticas/,
+      "cultura-lazer",
+    ],
+    [
+      /comtrans|mobilidade|transporte|onibus|guarda vida/,
+      "mobilidade",
+    ],
+    [
+      /iptu|itbi|\biss\b|isso para autonomos|taxa|tribut|arrecadacao|receita|despesa|divida ativa|fiscal(?!izacao)|loa|ppa|ldo|irrf|acordo|pagamento|nota fiscal|contabilidade/,
+      "tributos",
+    ],
+    [
+      /empreendedor|processo seletivo|concursos|desenvolvimento economico|trabalho e renda/,
+      "emprego-renda",
+    ],
+    [
+      /servidor|contracheque|ged|webmail|recursos humanos|validacao contracheque|e-mail institucional/,
+      "servidor",
+    ],
+    [
+      /servicos publicos|ordem publica|posturas|apreensao de animais|defesa civil/,
+      "servicos-urbanos",
+    ],
+    [
+      /meio[- ]ambiente|ambiental|fundo municipal de meio|pesquisa ciencia tecnologia/,
+      "servicos-urbanos",
+    ],
+    [
+      /ouvidoria|e-sic|fala br|protocolo|atendimento presencial/,
+      "atendimento",
+    ],
+  ];
+
   return (
-    illustrationRules.find(([pattern]) => pattern.test(serviceName))?.[1] ??
-    null
+    categoryRules.find(([pattern]) => pattern.test(serviceName))?.[1] ??
+    "governo"
   );
 }
 
-serviceCatalogPanels.forEach((panel) => {
-  const { modality } = panel.dataset;
-  const serviceCatalogList = panel.querySelector(".service-catalog-list");
-  const serviceCatalogCount = panel.querySelector(".service-catalog-count");
-  const serviceCatalogEmpty = panel.querySelector(".service-catalog-empty");
-  const modalityServices = serviceCatalogData.filter(
-    (service) => service.modality === modality,
-  );
+function createHomeServiceCard({ modality, name }, serviceLink) {
+  const card = document.createElement("article");
+  const title = document.createElement("h3");
+  const illustration = getServiceIllustration(name);
+  const heading = document.createElement("span");
+  const icon = document.createElement("img");
+  const marker = document.createElement("span");
+  const serviceName = document.createElement("span");
+  const link = document.createElement("a");
 
-  if (
-    !serviceCatalogList ||
-    !serviceCatalogSearch ||
-    !serviceCatalogCount ||
-    !serviceCatalogEmpty ||
-    modalityServices.length === 0
-  ) {
-    throw new Error(`Não foi possível inicializar o menu ${modality}.`);
+  if (!illustration) {
+    throw new Error(`Falta ilustração para "${name}".`);
   }
 
-  function renderServices() {
-    const searchTerm = normalizeServiceSearch(serviceCatalogSearch.value);
-    const visibleServices = modalityServices.filter(({ name }) =>
-      normalizeServiceSearch(name).includes(searchTerm),
+  card.className = "service-card";
+  card.dataset.serviceCategory = getServiceCategory(name);
+  card.dataset.modality = modality;
+  card.setAttribute("role", "listitem");
+  title.dataset.modality = modality;
+  icon.className = "service-card-illustration";
+  icon.src = `img/service-icons/${illustration}`;
+  icon.alt = "";
+  icon.setAttribute("aria-hidden", "true");
+  heading.className = "service-card-heading";
+  marker.className = `service-catalog-marker ${
+    modality === "ON-LINE" ? "on-line" : "presencial"
+  }`;
+  marker.textContent = modality;
+  marker.setAttribute("aria-hidden", "true");
+  serviceName.className = "service-card-name";
+  serviceName.textContent = formatServiceName(name);
+  link.className = "service-card-link";
+  heading.append(icon, marker);
+  title.append(heading, serviceName);
+
+  if (modality === "ON-LINE") {
+    if (!serviceLink) {
+      throw new Error(`Falta link oficial para "${name}".`);
+    }
+
+    link.href = serviceLink;
+    link.setAttribute(
+      "aria-label",
+      `Acessar serviço: ${formatServiceName(name)}`,
     );
-    const fragment = document.createDocumentFragment();
-    const serviceLinkOccurrences = new Map();
-
-    visibleServices.forEach(({ name }) => {
-      const item = document.createElement("li");
-      const illustration = getServiceIllustration(name);
-      const icon = document.createElement(illustration ? "img" : "i");
-      const configuredLinks =
-        modality === "ON-LINE" ? serviceLinks.get(name) : undefined;
-      const occurrence = serviceLinkOccurrences.get(name) ?? 0;
-      const serviceLink = Array.isArray(configuredLinks)
-        ? configuredLinks[occurrence]
-        : configuredLinks;
-      const serviceName = document.createElement(
-        modality === "ON-LINE" ? "a" : "button",
-      );
-      const marker = document.createElement("span");
-
-      if (Array.isArray(configuredLinks)) {
-        serviceLinkOccurrences.set(name, occurrence + 1);
-      }
-
-      if (modality === "ON-LINE" && !serviceLink) {
-        throw new Error(`Falta link oficial para "${name}".`);
-      }
-
-      icon.className = illustration
-        ? "service-catalog-icon service-catalog-illustration"
-        : `service-catalog-icon fa-solid ${getServiceIcon(name)}`;
-      icon.setAttribute("aria-hidden", "true");
-      if (illustration) {
-        icon.setAttribute("src", `img/service-icons/${illustration}`);
-        icon.setAttribute("alt", "");
-      }
-      serviceName.className = "service-catalog-name";
-      if (modality === "ON-LINE") {
-        serviceName.href = serviceLink;
-      } else {
-        serviceName.type = "button";
-        serviceName.classList.add("service-catalog-name-button");
-        serviceName.setAttribute("aria-haspopup", "dialog");
-        serviceName.addEventListener("click", () => showServiceDetails(name));
-      }
-      serviceName.textContent = formatServiceName(name);
-      marker.className = `service-catalog-marker ${modality.toLowerCase()}`;
-      marker.setAttribute("aria-hidden", "true");
-      marker.textContent = modality === "ON-LINE" ? "ON-LINE" : "PRESENCIAL";
-
-      item.append(icon, serviceName, marker);
-      fragment.append(item);
-    });
-
-    serviceCatalogList.replaceChildren(fragment);
-    serviceCatalogCount.textContent = searchTerm
-      ? `${visibleServices.length} de ${modalityServices.length} serviços`
-      : `${modalityServices.length} serviços`;
-    serviceCatalogEmpty.hidden = visibleServices.length > 0;
-    serviceCatalogList.hidden = visibleServices.length === 0;
+    card.append(title, link);
+    return card;
   }
 
-  serviceCatalogSearch.addEventListener("input", renderServices);
-  renderServices();
+  if (modality !== "PRESENCIAL") {
+    throw new Error(`Modalidade inválida para "${name}".`);
+  }
+
+  const details = inPersonServiceDetails.get(name);
+  if (!details) {
+    throw new Error(`Não há detalhes cadastrados para "${name}".`);
+  }
+
+  card.dataset.searchDescription =
+    details.find(
+      ({ description, address }) => description || address,
+    )?.description ||
+    details.find(({ address }) => address)
+      ?.address ||
+    "Confira os detalhes de atendimento disponíveis.";
+  link.href = "#serviceDetailsDialog";
+  link.setAttribute("aria-haspopup", "dialog");
+  link.setAttribute(
+    "aria-label",
+    `Ver atendimento: ${formatServiceName(name)}`,
+  );
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    showServiceDetails(name);
+  });
+  card.append(title, link);
+  return card;
+}
+
+const homeServiceGrid = document.getElementById("homeServicesGrid");
+const homeServiceEmpty = document.getElementById("serviceCategoryEmpty");
+
+if (!homeServiceGrid || !homeServiceEmpty) {
+  throw new Error("Não foi possível inicializar o catálogo de serviços.");
+}
+
+const homeServicesFragment = document.createDocumentFragment();
+const homeServiceLinkOccurrences = new Map();
+const sortedHomeServices = [...serviceCatalogData].sort((first, second) =>
+  first.name.localeCompare(second.name, "pt-BR", {
+    numeric: true,
+    sensitivity: "base",
+  }),
+);
+
+sortedHomeServices.forEach(({ modality, name }) => {
+  const configuredLinks =
+    modality === "ON-LINE" ? serviceLinks.get(name) : undefined;
+  const occurrence = homeServiceLinkOccurrences.get(name) ?? 0;
+  const serviceLink = Array.isArray(configuredLinks)
+    ? configuredLinks[occurrence]
+    : configuredLinks;
+
+  if (Array.isArray(configuredLinks)) {
+    homeServiceLinkOccurrences.set(name, occurrence + 1);
+  }
+
+  homeServicesFragment.append(
+    createHomeServiceCard({ modality, name }, serviceLink),
+  );
 });
+
+homeServiceGrid.replaceChildren(homeServicesFragment, homeServiceEmpty);

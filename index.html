@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portal Cidadão</title>
-    <link rel="stylesheet" href="css/style.css?v=33" />
+    <link rel="stylesheet" href="css/style.css?v=58" />
     <!-- Ícones do Font Awesome -->
     <link
       rel="stylesheet"
@@ -17,29 +17,11 @@
       <!-- Fundo com imagem da cidade -->
       <div class="hero-bg"></div>
 
-      <!-- Cabeçalho Mobile (Exibido apenas em telas menores) -->
-      <header class="mobile-header">
-        <div class="mobile-actions">
-          <button
-            class="theme-toggle"
-            type="button"
-            aria-label="Ativar tema escuro"
-            aria-pressed="false"
-          >
-            <i
-              class="theme-toggle-icon fa-solid fa-moon"
-              aria-hidden="true"
-            ></i>
-            <span class="theme-toggle-label">Tema escuro</span>
-          </button>
-        </div>
-      </header>
-
       <main class="main-content">
         <section class="top-welcome" aria-label="Portal do Cidadão">
           <img
             src="img/portalcidadao.png"
-            alt="Imagem de Arraial do Cabo"
+            alt="Imagem de abertura do site. Nela tem uma mulher com cabelos em tons de loiros mesclados, sorrindo como se estivesse olhando para a câmera e segurando um celular nas mãos. Ao lado está escrito: Portal Cidadão. Sua vida mais fácil. Serviços a um clique!"
             class="welcome-image"
           />
           <div class="page-banner">
@@ -53,7 +35,82 @@
               />
             </div>
 
-            <div class="banner-nav-dropdowns">
+            <div
+              class="portal-appearance-controls welcome-appearance"
+              role="group"
+              aria-label="Controles de aparência"
+            >
+              <div class="service-directory-appearance-control">
+                <span class="service-directory-control-label">APARÊNCIA</span>
+                <button
+                  class="theme-toggle"
+                  data-theme="light"
+                  type="button"
+                  aria-label="Ativar tema claro"
+                  aria-pressed="false"
+                  title="Ativar tema claro"
+                >
+                  <i
+                    class="theme-toggle-icon fa-solid fa-sun"
+                    aria-hidden="true"
+                  ></i>
+                  <span class="theme-toggle-label">Claro</span>
+                </button>
+              </div>
+              <div class="service-directory-appearance-control">
+                <button
+                  class="theme-toggle"
+                  data-theme="dark"
+                  type="button"
+                  aria-label="Ativar tema escuro"
+                  aria-pressed="false"
+                  title="Ativar tema escuro"
+                >
+                  <i
+                    class="theme-toggle-icon fa-solid fa-moon"
+                    aria-hidden="true"
+                  ></i>
+                  <span class="theme-toggle-label">Escuro</span>
+                </button>
+              </div>
+              <div class="service-directory-appearance-control">
+                <button
+                  class="contrast-toggle"
+                  type="button"
+                  aria-label="Alto contraste"
+                  aria-pressed="false"
+                  title="Alternar alto contraste"
+                >
+                  <i
+                    class="fa-solid fa-circle-half-stroke"
+                    aria-hidden="true"
+                  ></i>
+                  <span>Contraste</span>
+                </button>
+              </div>
+              <div class="service-directory-appearance-control service-directory-accessibility-control">
+                <span class="service-directory-control-label">ACESSIBILIDADE</span>
+                <button
+                  class="speech-toggle"
+                  type="button"
+                  aria-label="Assistente de Tela: ativar leitura por voz"
+                  aria-pressed="false"
+                  title="Ativar leitura por voz ao passar o cursor"
+                >
+                  <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                  <span>Assistente de Tela</span>
+                </button>
+              </div>
+                <span
+                  class="sr-only speech-status"
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                ></span>
+            </div>
+
+            <div class="welcome-bottom-tools">
+              <div class="banner-nav-dropdowns">
               <aside class="nav-dropdown" id="sidebar">
                 <button
                   class="nav-dropdown-toggle"
@@ -63,95 +120,18 @@
                   aria-controls="menuPanel"
                 >
                   <i
-                    class="fa-solid fa-clipboard-list nav-dropdown-icon"
+                    class="fa-solid fa-globe nav-dropdown-icon"
                     aria-hidden="true"
                   ></i>
-                  <span>SERVIÇOS</span>
+                  <span>Acesse GOV.BR</span>
                   <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                 </button>
 
-                <div class="nav-dropdown-panel mega-menu-panel" id="menuPanel">
-                  <label class="service-catalog-search service-offerings-search">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                    <span class="sr-only">Buscar serviços on-line e presenciais</span>
-                    <input
-                      id="serviceCatalogSearch"
-                      type="search"
-                      placeholder="Ex.: IPTU, saúde, escola..."
-                      autocomplete="off"
-                    />
-                  </label>
-                  <div class="mega-menu-columns service-offerings-columns">
-                    <section
-                      class="service-catalog-panel service-offerings-catalog"
-                      id="onlineServicesPanel"
-                      data-modality="ON-LINE"
-                    >
-                      <div class="service-catalog-header">
-                        <div>
-                          <h3 class="mega-menu-title service-category-title">
-                            <img
-                              src="img/brasao-arraial-azul.png"
-                              data-light-src="img/brasao-arraial-azul.png"
-                              data-dark-src="img/brasao-arraial-branco.png"
-                              class="municipal-logo service-category-emblem"
-                              alt=""
-                            />
-                            <span>SERVIÇOS ON-LINE</span>
-                          </h3>
-                        </div>
-                      </div>
-
-                      <p
-                        class="service-catalog-count"
-                        id="onlineServicesCount"
-                        aria-live="polite"
-                      ></p>
-                      <ul
-                        class="service-catalog-list"
-                        id="onlineServicesList"
-                        aria-label="Serviços on-line disponíveis na prévia"
-                      ></ul>
-                      <p class="service-catalog-empty" id="onlineServicesEmpty" hidden>
-                        Nenhum serviço on-line encontrado para essa busca.
-                      </p>
-                    </section>
-
-                    <section
-                      class="service-catalog-panel service-offerings-catalog"
-                      id="inPersonServicesPanel"
-                      data-modality="PRESENCIAL"
-                    >
-                      <div class="service-catalog-header">
-                        <div>
-                          <h3 class="mega-menu-title service-category-title">
-                            <img
-                              src="img/brasao-arraial-azul.png"
-                              data-light-src="img/brasao-arraial-azul.png"
-                              data-dark-src="img/brasao-arraial-branco.png"
-                              class="municipal-logo service-category-emblem"
-                              alt=""
-                            />
-                            <span>SERVIÇOS PRESENCIAIS</span>
-                          </h3>
-                        </div>
-                      </div>
-
-                      <p
-                        class="service-catalog-count"
-                        id="inPersonServicesCount"
-                        aria-live="polite"
-                      ></p>
-                      <ul
-                        class="service-catalog-list"
-                        id="inPersonServicesList"
-                        aria-label="Serviços presenciais disponíveis na prévia"
-                      ></ul>
-                      <p class="service-catalog-empty" id="inPersonServicesEmpty" hidden>
-                        Nenhum serviço presencial encontrado para essa busca.
-                      </p>
-                    </section>
-
+                <div
+                  class="nav-dropdown-panel mega-menu-panel institution-menu-panel"
+                  id="menuPanel"
+                >
+                  <div class="mega-menu-columns">
                     <section class="mega-menu-column gov-services-category">
                       <div class="service-catalog-header">
                         <h3 class="mega-menu-title service-category-title">
@@ -171,44 +151,74 @@
                       <p class="service-catalog-count">6 páginas web</p>
                       <ul class="mega-menu-list institution-menu-list">
                         <li>
-                          <a href="https://www.gov.br/pt-br/categorias">
-                            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                            <span class="institution-menu-label">Serviços por categoria</span>
+                          <a href="https://www.gov.br/pt-br/servicos">
+                            <img
+                              class="service-catalog-icon service-catalog-illustration"
+                              src="img/service-icons/governo-digital.svg"
+                              alt=""
+                              aria-hidden="true"
+                            />
+                            <span class="institution-menu-label">Acessar o portal de serviços gov.br</span>
                             <span class="service-catalog-marker on-line" aria-hidden="true">ON-LINE</span>
                           </a>
                         </li>
                         <li>
                           <a href="https://www.gov.br/pt-br/servicos/listar_servicos_segmento?segmento=publico_alvo_cidadaos">
-                            <i class="fa-solid fa-user" aria-hidden="true"></i>
+                            <img
+                              class="service-catalog-icon service-catalog-illustration"
+                              src="img/service-icons/social.svg"
+                              alt=""
+                              aria-hidden="true"
+                            />
                             <span class="institution-menu-label">Serviços para cidadãos</span>
                             <span class="service-catalog-marker on-line" aria-hidden="true">ON-LINE</span>
                           </a>
                         </li>
                         <li>
                           <a href="https://www.gov.br/pt-br/servicos/listar_servicos_segmento?segmento=publico_alvo_empresas">
-                            <i class="fa-solid fa-building" aria-hidden="true"></i>
+                            <img
+                              class="service-catalog-icon service-catalog-illustration"
+                              src="img/service-icons/empresas.svg"
+                              alt=""
+                              aria-hidden="true"
+                            />
                             <span class="institution-menu-label">Serviços para empresas</span>
                             <span class="service-catalog-marker on-line" aria-hidden="true">ON-LINE</span>
                           </a>
                         </li>
                         <li>
                           <a href="https://www.gov.br/pt-br/servicos/listar_servicos_segmento?segmento=publico_alvo_servidor">
-                            <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                            <img
+                              class="service-catalog-icon service-catalog-illustration"
+                              src="img/service-icons/administracao.svg"
+                              alt=""
+                              aria-hidden="true"
+                            />
                             <span class="institution-menu-label">Serviços para servidores públicos</span>
                             <span class="service-catalog-marker on-line" aria-hidden="true">ON-LINE</span>
                           </a>
                         </li>
                         <li>
-                          <a href="https://www.gov.br/pt-br/servicos/listar_orgaos">
-                            <i class="fa-solid fa-landmark" aria-hidden="true"></i>
-                            <span class="institution-menu-label">Serviços por órgão</span>
+                          <a href="https://www.gov.br/pt-br/categorias">
+                            <img
+                              class="service-catalog-icon service-catalog-illustration"
+                              src="img/service-icons/servico.svg"
+                              alt=""
+                              aria-hidden="true"
+                            />
+                            <span class="institution-menu-label">Serviços por categoria</span>
                             <span class="service-catalog-marker on-line" aria-hidden="true">ON-LINE</span>
                           </a>
                         </li>
                         <li>
-                          <a href="https://www.gov.br/pt-br/servicos">
-                            <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                            <span class="institution-menu-label">Acessar o portal de serviços gov.br</span>
+                          <a href="https://www.gov.br/pt-br/servicos/listar_orgaos">
+                            <img
+                              class="service-catalog-icon service-catalog-illustration"
+                              src="img/service-icons/prefeitura.svg"
+                              alt=""
+                              aria-hidden="true"
+                            />
+                            <span class="institution-menu-label">Serviços por órgão</span>
                             <span class="service-catalog-marker on-line" aria-hidden="true">ON-LINE</span>
                           </a>
                         </li>
@@ -227,10 +237,10 @@
                   aria-controls="autarquiasMenu"
                 >
                   <i
-                    class="fa-solid fa-building-columns nav-dropdown-icon"
+                    class="fa-solid fa-landmark nav-dropdown-icon"
                     aria-hidden="true"
                   ></i>
-                  <span>AUTARQUIAS</span>
+                  <span>Autarquias</span>
                   <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                 </button>
 
@@ -281,10 +291,10 @@
                   aria-controls="acessoCidadaoMenu"
                 >
                   <i
-                    class="fa-solid fa-user nav-dropdown-icon"
+                    class="fa-solid fa-right-to-bracket nav-dropdown-icon"
                     aria-hidden="true"
                   ></i>
-                  <span>ACESSO AO CIDADÃO</span>
+                  <span>Login Cidadão</span>
                   <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                 </button>
 
@@ -294,8 +304,8 @@
                 >
                   <section aria-labelledby="acessoCidadaoHeading">
                     <div class="institution-menu-heading">
-                      <p class="service-catalog-eyebrow">PORTAL DO CIDADÃO</p>
-                      <h2 id="acessoCidadaoHeading">ACESSO AO CIDADÃO</h2>
+                      <p class="service-catalog-eyebrow">PORTAL CIDADÃO</p>
+                      <h2 id="acessoCidadaoHeading">LOGIN CIDADÃO</h2>
                     </div>
                     <div class="sidebar-footer">
                       <div class="user-profile service-account-card">
@@ -355,128 +365,415 @@
                   </section>
                 </div>
               </aside>
-
+              </div>
+              <div class="service-directory-search-control welcome-search-control">
+                <form
+                  class="service-directory-search-card"
+                  id="serviceDirectorySearchForm"
+                  role="search"
+                  aria-label="Pesquisar serviços"
+                >
+                  <div class="service-directory-search-controls">
+                    <div class="service-catalog-search">
+                      <input
+                        id="serviceDirectorySearch"
+                        name="q"
+                        type="search"
+                        placeholder="O que você procura? Ex.: IPTU, saúde, matrícula"
+                        autocomplete="off"
+                        aria-label="Pesquisar serviços"
+                        aria-controls="homeServicesGrid"
+                      />
+                    </div>
+                    <button
+                      class="service-directory-search-button"
+                      type="submit"
+                      aria-label="Buscar serviços"
+                      title="Buscar serviços"
+                    >
+                      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                      <span class="sr-only">Buscar</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
         </section>
 
-        <div class="top-cards">
-          <section
-            class="welcome-card popular-services-card"
-            aria-labelledby="popular-services-title"
+        <nav class="portal-category-grid" aria-label="Atalhos por assunto">
+          <button
+            class="portal-category-card popular-services-category-card"
+            type="button"
+            data-popular-services-shortcut
+            aria-haspopup="dialog"
+            aria-controls="popularServicesDialog"
           >
-            <div class="popular-services-copy">
-              <p class="popular-services-eyebrow">PORTAL DO CIDADÃO</p>
-              <h2 id="popular-services-title">Serviços mais acessados</h2>
-              <p class="popular-services-description">
-                Os links abaixo são os mais procurados pelos cidadãos.
-              </p>
-              <span class="popular-services-hint">
-                <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-                Escolha um serviço
-              </span>
+            <span class="portal-category-icon category-popular" aria-hidden="true">
+              <i class="fa-solid fa-star"></i>
+            </span>
+            <span class="portal-category-name">Mais Acessados</span>
+            <span class="portal-category-description">Serviços mais procurados</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="tributos"
+          >
+            <span class="portal-category-icon category-tax" aria-hidden="true">
+              <i class="fa-solid fa-house"></i>
+            </span>
+            <span class="portal-category-name">Receitas<br />e Tributos</span>
+            <span class="portal-category-description">IPTU, ITBI, taxas</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="urbanismo"
+          >
+            <span class="portal-category-icon category-urbanism" aria-hidden="true">
+              <i class="fa-solid fa-city"></i>
+            </span>
+            <span class="portal-category-name">Urbanismo</span>
+            <span class="portal-category-description">Imóveis e regularização</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="atendimento"
+          >
+            <span
+              class="portal-category-icon category-process"
+              aria-hidden="true"
+            >
+              <i class="fa-solid fa-file-lines"></i>
+            </span>
+            <span class="portal-category-name">Protocolos<br />e Processos</span>
+            <span class="portal-category-description">Protocolo web, consulta</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="saude"
+          >
+            <span class="portal-category-icon category-health" aria-hidden="true">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </span>
+            <span class="portal-category-name">Saúde</span>
+            <span class="portal-category-description">Unidades e atendimentos</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="educacao"
+          >
+            <span
+              class="portal-category-icon category-education"
+              aria-hidden="true"
+            >
+              <i class="fa-solid fa-graduation-cap"></i>
+            </span>
+            <span class="portal-category-name">Educação</span>
+            <span class="portal-category-description">Matrículas e escolas</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="assistencia"
+          >
+            <span class="portal-category-icon category-social" aria-hidden="true">
+              <i class="fa-solid fa-people-group"></i>
+            </span>
+            <span class="portal-category-name">Assistência<br />Social</span>
+            <span class="portal-category-description">CRAS e cidadania</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="emprego-renda"
+          >
+            <span class="portal-category-icon category-employment" aria-hidden="true">
+              <i class="fa-solid fa-briefcase"></i>
+            </span>
+            <span class="portal-category-name">Emprego e Renda</span>
+            <span class="portal-category-description">Trabalho e empreendedorismo</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="cultura-lazer"
+          >
+            <span
+              class="portal-category-icon category-tourism"
+              aria-hidden="true"
+            >
+              <i class="fa-solid fa-umbrella-beach"></i>
+            </span>
+            <span class="portal-category-name">Turismo, Cultura<br />e Esporte</span>
+            <span class="portal-category-description">Eventos e espaços públicos</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="mobilidade"
+          >
+            <span class="portal-category-icon category-mobility" aria-hidden="true">
+              <i class="fa-solid fa-bus"></i>
+            </span>
+            <span class="portal-category-name">Mobilidade</span>
+            <span class="portal-category-description">Transporte e circulação</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="servicos-urbanos"
+          >
+            <span
+              class="portal-category-icon category-city-services"
+              aria-hidden="true"
+            >
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+            </span>
+            <span class="portal-category-name">Serviços Urbanos</span>
+            <span class="portal-category-description">Serviços públicos e meio ambiente</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="servidor"
+          >
+            <span class="portal-category-icon category-staff" aria-hidden="true">
+              <i class="fa-solid fa-briefcase"></i>
+            </span>
+            <span class="portal-category-name">Servidor<br />Público</span>
+            <span class="portal-category-description">Contracheque e RH</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="governo"
+          >
+            <span
+              class="portal-category-icon category-transparency"
+              aria-hidden="true"
+            >
+              <i class="fa-solid fa-chart-column"></i>
+            </span>
+            <span class="portal-category-name">Transparência<br />e Ouvidoria</span>
+            <span class="portal-category-description">Dados e manifestações</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-modality-shortcut="ON-LINE"
+          >
+            <span class="portal-category-icon category-online" aria-hidden="true">
+              <i class="fa-solid fa-laptop"></i>
+            </span>
+            <span class="portal-category-name">Serviços On-line</span>
+            <span class="portal-category-description">Serviços pela internet</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-modality-shortcut="PRESENCIAL"
+          >
+            <span
+              class="portal-category-icon category-presential"
+              aria-hidden="true"
+            >
+              <i class="fa-solid fa-building"></i>
+            </span>
+            <span class="portal-category-name">Serviços Presenciais</span>
+            <span class="portal-category-description">Atendimento nas unidades</span>
+          </button>
+          <button
+            class="portal-category-card"
+            type="button"
+            data-service-shortcut="all"
+          >
+            <span class="portal-category-icon category-all" aria-hidden="true">
+              <i class="fa-solid fa-list-check"></i>
+            </span>
+            <span class="portal-category-name">Todos Serviços</span>
+            <span class="portal-category-description">Acesse o catálogo completo</span>
+          </button>
+        </nav>
+
+        <section class="portal-dashboard-grid" aria-label="Destaques do portal">
+          <section
+            class="portal-panel directions-panel"
+            aria-labelledby="directions-title"
+          >
+            <div class="portal-panel-heading">
+              <h2 id="directions-title">Como chegar</h2>
             </div>
-            <div class="popular-services-art" aria-hidden="true">
-              <span class="popular-services-sparkle">
-                <i class="fa-solid fa-sparkles"></i>
-              </span>
-              <div class="popular-services-tile popular-services-tile-iptu">
-                <i class="fa-solid fa-barcode"></i>
-                <span>IPTU</span>
-              </div>
-              <div class="popular-services-tile popular-services-tile-protocol">
-                <i class="fa-solid fa-file-signature"></i>
-                <span>PROTOCOLO</span>
-              </div>
-              <div class="popular-services-tile popular-services-tile-docs">
-                <i class="fa-solid fa-file-lines"></i>
-                <span>DOCUMENTOS</span>
-              </div>
+            <div class="directions-map" aria-label="Como chegar - Mapa do Google">
+              <iframe
+                title="Como chegar - Mapa do Google"
+                aria-label="Como chegar - Mapa do Google"
+                src="https://www.google.com/maps?q=-22.9667,-42.0267&amp;z=15&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                allowfullscreen
+              ></iframe>
             </div>
+            <a
+              class="directions-map-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=-22.9667%2C-42.0267"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir mapa
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
           </section>
 
-          <div class="service-card translation-card">
-            <h3>
-              <i class="fa-solid fa-language title-icon"></i>
-              TRADUÇÃO
-            </h3>
-            <div>
-              <div class="gtranslate_wrapper"></div>
-              <script>
-                window.gtranslateSettings = {
-                  default_language: "pt",
-                  native_language_names: true,
-                  detect_browser_language: true,
-                  languages: ["pt-br", "en", "es", "fr"],
-                  wrapper_selector: ".gtranslate_wrapper",
-                  alt_flags: { en: "usa" },
-                };
-              </script>
-              <script
-                src="https://cdn.gtranslate.net/widgets/latest/flags.js"
-                defer
-              ></script>
+          <a
+            class="tourism-feature"
+            href="https://www.arraial.rj.gov.br/onibus-municipal"
+            aria-label="Confira os horários e as linhas dos ônibus municipais"
+          >
+            <div class="tourism-feature-image-frame">
+              <img
+                class="tourism-feature-image"
+                src="img/onibus-municipal-banner.png"
+                alt="Novas linhas dos ônibus municipais. Tarifa de R$ 2,00. Consulte os horários."
+              />
             </div>
-          </div>
+          </a>
 
-          <div class="service-card weather-card">
-            <h3>
-              <i class="fa-solid fa-cloud-sun title-icon"></i>
-              PREVISÃO DO TEMPO
-            </h3>
-            <div id="TT_JC6111E1Ec1waeLUKKzzjzDDjUuU1zclbdktEciIa1j5GIG53">
-              <a href="https://pt.tutiempo.net/arraial-do-cabo.html"
-                >Tempo em Arraial do Cabo</a
-              >
-            </div>
-            <script
-              type="text/javascript"
-              src="https://pt.tutiempo.net/s-widget/l_JC6111E1Ec1waeLUKKzzjzDDjUuU1zclbdktEciIa1j5GIG53"
-            ></script>
+          <div class="weather-glass-shell">
+            <section
+              class="weather-feature"
+              aria-labelledby="weather-title"
+            >
+              <div class="weather-main">
+                <header class="weather-card-header">
+                  <div>
+                    <h2 id="weather-title">PREVISÃO DO TEMPO</h2>
+                    <p class="weather-location">
+                      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                      Arraial do Cabo
+                    </p>
+                  </div>
+                  <span class="weather-card-date" id="weather-date"></span>
+                </header>
+                <div class="weather-current" id="weather-current" aria-busy="true">
+                  <div class="weather-current-details">
+                    <div class="weather-temperature-row">
+                      <svg
+                        class="weather-temperature-icon"
+                        id="weather-temperature-icon"
+                        viewBox="0 0 24 36"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M13 22.25V7a3.5 3.5 0 1 0-7 0v15.25a7 7 0 1 0 7 0Z"
+                          fill="none"
+                          stroke="#ffffff"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                        />
+                        <path
+                          d="M8.2 7v15.7a5.2 5.2 0 1 0 2.6 0V7a1.3 1.3 0 0 0-2.6 0Z"
+                          fill="currentColor"
+                        />
+                        <path
+                          d="M16.5 9h3.5m-3.5 5h2.5m-2.5 5h3.5"
+                          fill="none"
+                          stroke="#ffffff"
+                          stroke-linecap="round"
+                          stroke-width="1.6"
+                        />
+                      </svg>
+                      <p class="weather-temperature" id="weather-temperature">--°</p>
+                    </div>
+                    <p class="weather-feels-like" id="weather-feels-like"></p>
+                    <p class="weather-condition" id="weather-condition">
+                      Carregando previsão...
+                    </p>
+                  </div>
+                </div>
+                <span class="weather-current-illustration" aria-hidden="true">
+                  <span
+                    class="weather-current-icon weather-illustration weather-illustration--partly-cloudy weather-illustration--day weather-illustration--wind-calm"
+                    id="weather-current-icon"
+                    aria-hidden="true"
+                  >
+                    <span class="weather-art-sun-rays"></span>
+                    <span class="weather-art-sun"></span>
+                    <span class="weather-art-moon"></span>
+                    <span class="weather-art-cloud weather-art-cloud--back"></span>
+                    <span class="weather-art-cloud weather-art-cloud--front"></span>
+                    <span class="weather-art-raindrop weather-art-raindrop--one"></span>
+                    <span class="weather-art-raindrop weather-art-raindrop--two"></span>
+                    <span class="weather-art-raindrop weather-art-raindrop--three"></span>
+                    <span class="weather-art-lightning"></span>
+                    <span class="weather-art-snowflake weather-art-snowflake--one"></span>
+                    <span class="weather-art-snowflake weather-art-snowflake--two"></span>
+                    <span class="weather-art-fog"></span>
+                    <span class="weather-art-wind">
+                      <span class="weather-art-wind-line"></span>
+                      <span class="weather-art-wind-line"></span>
+                      <span class="weather-art-wind-line"></span>
+                    </span>
+                  </span>
+                </span>
+                <dl class="weather-metrics" aria-label="Condições atuais">
+                  <div>
+                    <dt><i class="fa-solid fa-sun" aria-hidden="true"></i> Nascer do sol</dt>
+                    <dd id="weather-sunrise">--:--</dd>
+                  </div>
+                  <div>
+                    <dt><i class="fa-solid fa-moon" aria-hidden="true"></i> Pôr do sol</dt>
+                    <dd id="weather-sunset">--:--</dd>
+                  </div>
+                  <div>
+                    <dt><i class="fa-solid fa-droplet" aria-hidden="true"></i> Chance de chuva</dt>
+                    <dd id="weather-rain">--%</dd>
+                  </div>
+                  <div>
+                    <dt><i class="fa-solid fa-wind" aria-hidden="true"></i> Vento</dt>
+                    <dd id="weather-wind">-- km/h</dd>
+                  </div>
+                  <div>
+                    <dt><i class="fa-solid fa-compass" aria-hidden="true"></i> Direção</dt>
+                    <dd id="weather-wind-direction">--</dd>
+                  </div>
+                  <div>
+                    <dt><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Pressão</dt>
+                    <dd id="weather-pressure">-- hPa</dd>
+                  </div>
+                  <div>
+                    <dt><i class="fa-solid fa-water" aria-hidden="true"></i> Umidade</dt>
+                    <dd id="weather-humidity">--%</dd>
+                  </div>
+                </dl>
+              </div>
+              <section class="weather-outlook" aria-labelledby="weather-outlook-title">
+                <h3 id="weather-outlook-title">Próximos 7 dias</h3>
+                <ul class="weather-forecast-list" id="weather-forecast-list"></ul>
+              </section>
+              <div class="weather-attribution" id="weather-status" role="status" aria-live="polite">
+                Carregando dados meteorológicos...
+              </div>
+            </section>
           </div>
+        </section>
 
-          <div class="service-card theme-card">
-            <h3>
-              <i class="fa-solid fa-palette title-icon"></i>
-              APARÊNCIA
-            </h3>
-            <div class="theme-controls">
-              <button
-                class="theme-toggle"
-                type="button"
-                aria-label="Ativar tema escuro"
-                aria-pressed="false"
-                title="Alternar tema claro/escuro"
-              >
-                <i
-                  class="theme-toggle-icon fa-solid fa-moon"
-                  aria-hidden="true"
-                ></i>
-                <span class="theme-toggle-label">Tema escuro</span>
-              </button>
-              <button
-                class="contrast-toggle"
-                type="button"
-                aria-label="Alto contraste"
-                aria-pressed="false"
-                title="Alternar alto contraste"
-              >
-                <i
-                  class="fa-solid fa-circle-half-stroke"
-                  aria-hidden="true"
-                ></i>
-                <span>Alto contraste</span>
-              </button>
-            </div>
-          </div>
-        </div>
         <!-- VLibras -->
         <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 
-        <!-- Grade de Serviços Rápidos -->
-        <!--  <h2 class="section-title">Serviços mais buscados</h2> -->
-        <div class="services-grid home-services-grid">
-          <div class="service-card">
+        <div
+          class="services-grid home-services-grid"
+          id="homeServicesGrid"
+          role="list"
+          aria-label="Serviços disponíveis"
+          hidden
+        >
+          <div class="service-card" data-service-category="tributos">
             <h3>
               <img
                 class="service-card-illustration"
@@ -498,7 +795,7 @@
             </div>
           </div>
 
-          <div class="service-card">
+          <div class="service-card" data-service-category="governo">
             <h3>
               <img
                 class="service-card-illustration"
@@ -520,7 +817,7 @@
             </div>
           </div>
 
-          <div class="service-card">
+          <div class="service-card" data-service-category="servidor">
             <h3>
               <img
                 class="service-card-illustration"
@@ -537,14 +834,14 @@
                   Municipal de Arraial do Cabo.
                 </p>
                 <a
-                  href="https://arraial.egov.modernizacao.com.br/portal/openform.do?sys=PSP&action=openform&formID=8274"
+                  href="https://loginunico.arraial.rj.gov.br/loginunico/open.do?sys=SLU&amp;sis=ecac"
                   >Acessar</a
                 >
               </div>
             </div>
           </div>
 
-          <div class="service-card">
+          <div class="service-card" data-service-category="governo">
             <h3>
               <img
                 class="service-card-illustration"
@@ -567,7 +864,7 @@
               </div>
             </div>
           </div>
-          <div class="service-card">
+          <div class="service-card" data-service-category="mobilidade">
             <h3>
               <img
                 class="service-card-illustration"
@@ -591,7 +888,7 @@
             </div>
           </div>
 
-          <div class="service-card">
+          <div class="service-card" data-service-category="governo">
             <h3>
               <img
                 class="service-card-illustration"
@@ -616,7 +913,7 @@
               </div>
             </div>
           </div>
-          <div class="service-card">
+          <div class="service-card" data-service-category="atendimento">
             <h3>
               <img
                 class="service-card-illustration"
@@ -641,7 +938,7 @@
             </div>
           </div>
 
-          <div class="service-card">
+          <div class="service-card" data-service-category="governo">
             <h3>
               <img
                 class="service-card-illustration"
@@ -666,7 +963,7 @@
               </div>
             </div>
           </div>
-          <div class="service-card">
+          <div class="service-card" data-service-category="servidor">
             <h3>
               <img
                 class="service-card-illustration"
@@ -692,7 +989,7 @@
             </div>
           </div>
 
-          <div class="service-card">
+          <div class="service-card" data-service-category="atendimento">
             <h3>
               <img
                 class="service-card-illustration"
@@ -716,7 +1013,7 @@
               </div>
             </div>
           </div>
-          <div class="service-card">
+          <div class="service-card" data-service-category="atendimento">
             <h3>
               <img
                 class="service-card-illustration"
@@ -741,7 +1038,7 @@
             </div>
           </div>
 
-          <div class="service-card">
+          <div class="service-card" data-service-category="governo">
             <h3>
               <img
                 class="service-card-illustration"
@@ -763,7 +1060,7 @@
               </div>
             </div>
           </div>
-          <div class="service-card">
+          <div class="service-card" data-service-category="atendimento">
             <h3>
               <img
                 class="service-card-illustration"
@@ -787,7 +1084,7 @@
               </div>
             </div>
           </div>
-          <div class="service-card">
+          <div class="service-card" data-service-category="atendimento">
             <h3>
               <img
                 class="service-card-illustration"
@@ -811,6 +1108,15 @@
               </div>
             </div>
           </div>
+          <p
+            class="service-category-empty"
+            id="serviceCategoryEmpty"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            Ainda não há serviços cadastrados nesta categoria.
+          </p>
         </div>
         <footer class="main-footer">
           <div class="footer-top">
@@ -959,9 +1265,98 @@
       <div class="service-details-content" id="serviceDetailsContent"></div>
     </dialog>
 
+    <dialog
+      class="popular-services-dialog"
+      id="popularServicesDialog"
+      aria-labelledby="popular-services-title"
+    >
+      <div class="popular-services-dialog-shell">
+        <section
+          class="portal-panel popular-links-panel"
+          id="popular-services-panel"
+          aria-labelledby="popular-services-title"
+        >
+          <div class="portal-panel-heading">
+            <h2 id="popular-services-title">Mais acessados</h2>
+            <form class="popular-services-dialog-close-form" method="dialog">
+              <button
+                class="service-details-close"
+                type="submit"
+                aria-label="Fechar Mais acessados"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </form>
+          </div>
+          <ol class="popular-links-list">
+            <li>
+              <a
+                href="https://arraial.egov.modernizacao.com.br/ecac/form.jsp?sys=TTB&amp;action=openform&amp;formID=500000111&amp;filter=ACE_Parametro_Tipo_Acesso.Codigo=1"
+                >2ª via do IPTU</a
+              >
+              <span class="service-catalog-marker on-line">ON-LINE</span>
+            </li>
+            <li>
+              <a href="https://www.arraial.rj.gov.br/diariooficial"
+                >Diário Oficial</a
+              >
+              <span class="service-catalog-marker on-line">ON-LINE</span>
+            </li>
+            <li>
+              <a
+                href="https://loginunico.arraial.rj.gov.br/loginunico/open.do?sys=SLU&amp;sis=ecac"
+                >Contracheque do servidor</a
+              >
+              <span class="service-catalog-marker on-line">ON-LINE</span>
+            </li>
+            <li>
+              <a href="https://transparencia.arraial.modernizacao.com.br/"
+                >Portal da Transparência</a
+              >
+              <span class="service-catalog-marker on-line">ON-LINE</span>
+            </li>
+            <li>
+              <a href="https://www.arraial.rj.gov.br/onibus-municipal"
+                >Ônibus municipal</a
+              >
+              <span class="service-catalog-marker on-line">ON-LINE</span>
+            </li>
+            <li>
+              <a href="https://www.arraial.rj.gov.br/portalcidadao#governo-digital"
+                >Governo Digital</a
+              >
+              <span class="service-catalog-marker on-line">ON-LINE</span>
+            </li>
+            <li>
+              <a
+                href="https://falabr.cgu.gov.br/web/login?tipo=8&amp;redirect=/manifestacao/criar?tipo=8"
+                >e-SIC</a
+              >
+              <span class="service-catalog-marker on-line">ON-LINE</span>
+            </li>
+            <li>
+              <a
+                href="https://lagos.sei.rj.gov.br/sip/login.php?sigla_orgao_sistema=LAGOS&amp;sigla_sistema=SEI&amp;infra_url=L3NlaS8="
+                >SEI 5.0</a
+              >
+              <span class="service-catalog-marker on-line">ON-LINE</span>
+            </li>
+            <li>
+              <a
+                href="https://admac.modernizacao.com.br/adm/form.jsp?sys=PRO&amp;action=openform&amp;formID=7175"
+                >Protocolo cidadão</a
+              >
+              <span class="service-catalog-marker on-line">ON-LINE</span>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </dialog>
+
     <!-- JavaScript leve para controle da navegação em telas de celular -->
     <script src="js/servicos-presenciais-detalhes.js"></script>
-    <script src="js/servicos-preview.js?v=7"></script>
+    <script src="js/servicos-preview.js?v=12"></script>
+    <script src="js/weather-forecast.js"></script>
     <script>
       const menuToggle = document.getElementById("menuToggle");
       const sidebar = document.getElementById("sidebar");
@@ -971,6 +1366,22 @@
       const acessoCidadaoDropdown = document.getElementById(
         "acessoCidadaoDropdown",
       );
+      const bannerNavDropdowns = document.querySelector(
+        ".banner-nav-dropdowns",
+      );
+      if (
+        !sidebar ||
+        !autarquiasDropdown ||
+        !acessoCidadaoDropdown ||
+        !bannerNavDropdowns
+      ) {
+        throw new Error("Não foi possível inicializar a navegação principal.");
+      }
+      bannerNavDropdowns.replaceChildren(
+        autarquiasDropdown,
+        acessoCidadaoDropdown,
+        sidebar,
+      );
       const dropdowns = [
         { container: sidebar, toggle: menuToggle },
         { container: autarquiasDropdown, toggle: autarquiasToggle },
@@ -979,61 +1390,335 @@
       const themeToggles = document.querySelectorAll(".theme-toggle");
       const municipalLogos = document.querySelectorAll(".municipal-logo");
       const contrastToggle = document.querySelector(".contrast-toggle");
-      window.addEventListener("pageshow", () => {
-        document
-          .querySelector(
-            ".home-services-grid .service-card-details-content > a:focus",
-          )
-          ?.blur();
-      });
+      const speechToggle = document.querySelector(".speech-toggle");
+
+      if (!speechToggle) {
+        throw new Error("Não foi possível inicializar a leitura por voz.");
+      }
+
       document
         .querySelectorAll(".home-services-grid > .service-card")
-        .forEach((card, index) => {
+        .forEach((card) => {
           const title = card.querySelector("h3");
-          const details = card.querySelector(".service-card-details");
-          const description = details?.querySelector(
-            ".service-card-details-content > p",
-          );
+          const modality = card.dataset.modality;
 
-          if (!title || !details || !description) {
+          if (
+            (modality !== "ON-LINE" && modality !== "PRESENCIAL") ||
+            !title ||
+            !card.querySelector(".service-card-link") ||
+            !card.dataset.serviceCategory
+          ) {
             throw new Error("Não foi possível inicializar um card de serviço.");
           }
+        });
 
-          description.classList.add("service-card-summary");
-          description.textContent = description.textContent.trim();
-          card.insertBefore(description, details);
+      const serviceModalityShortcuts = [
+        ...document.querySelectorAll("[data-service-modality-shortcut]"),
+      ];
+      const serviceCategoryEmpty = document.getElementById(
+        "serviceCategoryEmpty",
+      );
+      const serviceDirectorySearchForm = document.getElementById(
+        "serviceDirectorySearchForm",
+      );
+      const serviceDirectorySearchInput = document.getElementById(
+        "serviceDirectorySearch",
+      );
+      const homeServicesGrid = document.getElementById("homeServicesGrid");
+      const serviceCards = [
+        ...document.querySelectorAll(".home-services-grid > .service-card"),
+      ];
 
-          const toggle = document.createElement("button");
-          const detailsId = `service-card-details-${index + 1}`;
-          toggle.type = "button";
-          toggle.setAttribute("aria-expanded", "false");
-          toggle.setAttribute("aria-controls", detailsId);
-          details.id = detailsId;
-          details.inert = true;
-          details.setAttribute("aria-hidden", "true");
-          toggle.append(...title.childNodes);
-          title.append(toggle);
+      if (
+        !serviceModalityShortcuts.length ||
+        !serviceCategoryEmpty
+      ) {
+        throw new Error("Não foi possível inicializar os atalhos de serviço.");
+      }
+      if (
+        !serviceDirectorySearchForm ||
+        !serviceDirectorySearchInput ||
+        !homeServicesGrid
+      ) {
+        throw new Error("Não foi possível inicializar a busca de serviços.");
+      }
 
-          function setExpanded(isExpanded) {
-            card.classList.toggle("is-expanded", isExpanded);
-            toggle.setAttribute("aria-expanded", String(isExpanded));
-            details.inert = !isExpanded;
-            details.setAttribute("aria-hidden", String(!isExpanded));
-          }
+      const serviceCategoryCard = document.querySelector(
+        ".portal-category-grid .portal-category-card",
+      );
+      if (!serviceCategoryCard) {
+        throw new Error("Não foi possível medir os cards de categorias.");
+      }
 
-          card.addEventListener("click", (event) => {
-            if (
-              event.target instanceof Element &&
-              event.target.closest("a")
-            ) {
-              return;
+      function syncServiceCardHeight() {
+        const categoryCardHeight =
+          serviceCategoryCard.getBoundingClientRect().height;
+        if (categoryCardHeight <= 0) {
+          throw new Error("Não foi possível medir a altura dos cards de categorias.");
+        }
+
+        homeServicesGrid.style.setProperty(
+          "--home-service-card-height",
+          `${categoryCardHeight}px`,
+        );
+      }
+
+      syncServiceCardHeight();
+      new ResizeObserver(syncServiceCardHeight).observe(serviceCategoryCard);
+
+      document.querySelectorAll(".portal-category-card").forEach((card) => {
+        let categoryServiceCount;
+        if (card.hasAttribute("data-popular-services-shortcut")) {
+          categoryServiceCount = document.querySelectorAll(
+            ".popular-links-list > li",
+          ).length;
+        } else if (card.dataset.serviceShortcut === "all") {
+          categoryServiceCount = serviceCards.length;
+        } else if (card.dataset.serviceShortcut) {
+          categoryServiceCount = serviceCards.filter(
+            (service) =>
+              service.dataset.serviceCategory === card.dataset.serviceShortcut,
+          ).length;
+        } else if (card.dataset.serviceModalityShortcut) {
+          categoryServiceCount = serviceCards.filter(
+            (service) =>
+              service.dataset.modality ===
+              card.dataset.serviceModalityShortcut,
+          ).length;
+        } else {
+          throw new Error("Um atalho de serviço está sem categoria ou modalidade.");
+        }
+
+        const countBadge = document.createElement("span");
+        countBadge.className = "portal-category-count";
+        countBadge.setAttribute("aria-hidden", "true");
+        countBadge.textContent = String(categoryServiceCount);
+
+        const accessibleCount = document.createElement("span");
+        accessibleCount.className = "sr-only";
+        const serviceCountLabel =
+          `${categoryServiceCount} ${
+            categoryServiceCount === 1 ? "serviço" : "serviços"
+          }`;
+        accessibleCount.textContent = serviceCountLabel;
+
+        const categoryName = card
+          .querySelector(".portal-category-name")
+          ?.innerText.trim();
+        const categoryDescription = card
+          .querySelector(".portal-category-description")
+          ?.innerText.trim();
+
+        if (!categoryName || !categoryDescription) {
+          throw new Error("Um atalho de serviço está sem nome ou descrição.");
+        }
+
+        card.setAttribute(
+          "aria-label",
+          `${categoryName}. ${categoryDescription}. ${serviceCountLabel}.`,
+        );
+
+        card.append(countBadge, accessibleCount);
+      });
+
+      const popularServicesDialog = document.getElementById(
+        "popularServicesDialog",
+      );
+      const popularServicesShortcut = document.querySelector(
+        "[data-popular-services-shortcut]",
+      );
+      if (!popularServicesDialog || !popularServicesShortcut) {
+        throw new Error("Não foi possível inicializar o diálogo de Mais acessados.");
+      }
+
+      const popularServicesTitle = popularServicesDialog.querySelector(
+        "#popular-services-title",
+      );
+      const popularServicesList = popularServicesDialog.querySelector(
+        ".popular-links-list",
+      );
+      const popularServicesCloseButton = popularServicesDialog.querySelector(
+        ".popular-services-dialog-close-form button",
+      );
+      if (
+        !popularServicesTitle ||
+        !popularServicesList ||
+        !popularServicesCloseButton
+      ) {
+        throw new Error("Não foi possível inicializar o conteúdo do diálogo de serviços.");
+      }
+
+      const popularServiceItems = Array.from(
+        popularServicesList.children,
+        (item) => item.cloneNode(true),
+      );
+
+      function openServicesDialog(title, items) {
+        popularServicesTitle.textContent = title;
+        popularServicesCloseButton.setAttribute(
+          "aria-label",
+          `Fechar ${title}`,
+        );
+        popularServicesList.replaceChildren(...items);
+        if (!popularServicesDialog.open) {
+          popularServicesDialog.showModal();
+        }
+      }
+
+      function createCategoryServiceItem(serviceCard) {
+        const name = serviceCard
+          .querySelector(".service-card-name")
+          ?.textContent.trim();
+        const modality = serviceCard.dataset.modality;
+        const serviceCardLink = serviceCard.querySelector(".service-card-link");
+        if (!name || !serviceCardLink) {
+          throw new Error("Não foi possível montar um serviço da categoria.");
+        }
+
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        const marker = document.createElement("span");
+        link.textContent = name;
+
+        if (modality === "ON-LINE") {
+          link.href = serviceCardLink.href;
+          link.setAttribute("aria-label", `Acessar serviço: ${name}`);
+        } else if (modality === "PRESENCIAL") {
+          link.href = "#serviceDetailsDialog";
+          link.setAttribute("aria-haspopup", "dialog");
+          link.setAttribute("aria-controls", "serviceDetailsDialog");
+          link.setAttribute("aria-label", `Ver atendimento: ${name}`);
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            popularServicesDialog.close();
+            serviceCardLink.click();
+          });
+        } else {
+          throw new Error(`Modalidade inválida para "${name}".`);
+        }
+
+        marker.className = `service-catalog-marker ${
+          modality === "ON-LINE" ? "on-line" : "presencial"
+        }`;
+        marker.textContent = modality;
+        item.append(link, marker);
+        return item;
+      }
+
+      popularServicesShortcut.addEventListener("click", () => {
+        hideServiceSearchResults();
+        openServicesDialog(
+          "Mais acessados",
+          popularServiceItems.map((item) => item.cloneNode(true)),
+        );
+      });
+
+      document
+        .querySelectorAll(
+          ".portal-category-grid .portal-category-card[data-service-shortcut], " +
+            ".portal-category-grid .portal-category-card[data-service-modality-shortcut]",
+        )
+        .forEach((shortcut) => {
+          shortcut.setAttribute("aria-haspopup", "dialog");
+          shortcut.setAttribute("aria-controls", popularServicesDialog.id);
+          shortcut.addEventListener("click", () => {
+            let categoryServices;
+            if (shortcut.dataset.serviceShortcut) {
+              const category = shortcut.dataset.serviceShortcut;
+              categoryServices = serviceCards.filter(
+                (service) =>
+                  category === "all" ||
+                  service.dataset.serviceCategory === category,
+              );
+            } else if (shortcut.dataset.serviceModalityShortcut) {
+              const modality = shortcut.dataset.serviceModalityShortcut;
+              categoryServices = serviceCards.filter(
+                (service) => service.dataset.modality === modality,
+              );
+            } else {
+              throw new Error("Um atalho de serviço está sem categoria.");
             }
 
-            setExpanded(!card.classList.contains("is-expanded"));
-          });
+            const title = shortcut
+              .querySelector(".portal-category-name")
+              ?.innerText.trim()
+              .replace(/\s+/g, " ");
+            if (!title) {
+              throw new Error("Um atalho de serviço está sem nome.");
+            }
 
-          card.addEventListener("mouseleave", () => setExpanded(false));
+            hideServiceSearchResults();
+            openServicesDialog(
+              title,
+              categoryServices.map(createCategoryServiceItem),
+            );
+          });
         });
+
+      popularServicesDialog.addEventListener("click", (event) => {
+        if (event.target === popularServicesDialog) {
+          popularServicesDialog.close();
+        }
+      });
+
+      function normalizeServiceSearchText(text) {
+        return text
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase();
+      }
+
+      const serviceSearchIndex = new Map(
+        serviceCards.map((card) => {
+          const descriptions = [card.dataset.searchDescription].filter(Boolean);
+          const searchableText = [
+            card.querySelector("h3")?.textContent,
+            ...descriptions,
+            card.dataset.modality,
+            card.dataset.serviceCategory,
+          ]
+            .filter(Boolean)
+            .join(" ");
+          return [card, normalizeServiceSearchText(searchableText)];
+        }),
+      );
+
+      function hideServiceSearchResults() {
+        serviceDirectorySearchInput.value = "";
+        homeServicesGrid.hidden = true;
+      }
+
+      function createEmptySearchResult(query) {
+        const item = document.createElement("li");
+        item.className = "service-catalog-empty";
+        item.setAttribute("role", "status");
+        item.textContent = query
+          ? `Nenhum serviço encontrado para "${query}".`
+          : "Nenhum serviço encontrado.";
+        return item;
+      }
+
+      serviceDirectorySearchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const query = serviceDirectorySearchInput.value.trim();
+        const searchTerms = normalizeServiceSearchText(query)
+          .split(/\s+/)
+          .filter(Boolean);
+        const matchingServices = serviceCards.filter((card) => {
+          const searchableText = serviceSearchIndex.get(card) || "";
+          return searchTerms.every((term) => searchableText.includes(term));
+        });
+        const resultItems = matchingServices.map(createCategoryServiceItem);
+        if (!resultItems.length) {
+          resultItems.push(createEmptySearchResult(query));
+        }
+
+        homeServicesGrid.hidden = true;
+        openServicesDialog(
+          query ? `Busca: ${query}` : "Todos os serviços",
+          resultItems,
+        );
+      });
 
       let savedTheme = null;
       let savedContrast = null;
@@ -1044,17 +1729,27 @@
 
       function updateThemeToggles(isDark) {
         themeToggles.forEach((toggle) => {
-          toggle.setAttribute("aria-pressed", String(isDark));
+          const targetTheme = toggle.dataset.theme;
+          const isActive = targetTheme
+            ? (targetTheme === "dark") === isDark
+            : isDark;
+          toggle.setAttribute("aria-pressed", String(isActive));
           toggle.setAttribute(
             "aria-label",
-            `Ativar tema ${isDark ? "claro" : "escuro"}`,
+            targetTheme
+              ? `Ativar tema ${targetTheme === "dark" ? "escuro" : "claro"}`
+              : `Ativar tema ${isDark ? "claro" : "escuro"}`,
           );
-          toggle.querySelector(".theme-toggle-icon").className = isDark
-            ? "theme-toggle-icon fa-solid fa-sun"
-            : "theme-toggle-icon fa-solid fa-moon";
-          toggle.querySelector(".theme-toggle-label").textContent = isDark
-            ? "Tema claro"
-            : "Tema escuro";
+          const icon = toggle.querySelector(".theme-toggle-icon");
+          icon.className =
+            (targetTheme ? targetTheme === "light" : isDark)
+              ? "theme-toggle-icon fa-solid fa-sun"
+              : "theme-toggle-icon fa-solid fa-moon";
+          if (!targetTheme) {
+            toggle.querySelector(".theme-toggle-label").textContent = isDark
+              ? "Tema claro"
+              : "Tema escuro";
+          }
         });
       }
 
@@ -1072,7 +1767,11 @@
       setTheme(savedTheme === "dark");
       themeToggles.forEach((toggle) => {
         toggle.addEventListener("click", () => {
-          setTheme(!document.body.classList.contains("dark-theme"));
+          setTheme(
+            toggle.dataset.theme
+              ? toggle.dataset.theme === "dark"
+              : !document.body.classList.contains("dark-theme"),
+          );
         });
       });
 
@@ -1091,6 +1790,384 @@
       contrastToggle.addEventListener("click", () => {
         setHighContrast(!document.body.classList.contains("high-contrast"));
       });
+
+      const semanticSpeakableSelector =
+        "h1, h2, h3, h4, h5, h6, p, a, button, iframe, label, li, td, th, " +
+        "summary, [role='button'], [aria-label], img[alt], input, select, textarea";
+      const speakableSelector =
+        semanticSpeakableSelector + ", strong, small, span";
+      const AudioContextConstructor =
+        window.AudioContext || window.webkitAudioContext;
+      const speechStatus = document.querySelector(".speech-status");
+
+      if (window.location.protocol === "file:") {
+        speechToggle.disabled = true;
+        speechToggle.setAttribute(
+          "aria-label",
+          "Assistente de Tela indisponível: abra o portal por HTTP ou HTTPS",
+        );
+        speechToggle.title =
+          "A leitura por voz exige que o portal seja aberto por HTTP ou HTTPS, não diretamente pelo arquivo.";
+      } else if (!AudioContextConstructor) {
+        speechToggle.disabled = true;
+        speechToggle.title =
+          "A leitura por voz não está disponível neste navegador.";
+      } else {
+        let lastSpokenText = "";
+        let lastSpokenTarget = null;
+        let pendingSpeechTimer = null;
+        let speechRequestId = 0;
+        let femaleVoiceWorker = null;
+        let femaleVoiceReadyPromise = null;
+        let femaleVoiceReady = false;
+        let voiceRequestId = 0;
+        const FEMALE_VOICE_INDEX = 0;
+        const voiceRequests = new Map();
+        let speechQueue = Promise.resolve();
+        let audioContext = null;
+        let currentAudioSource = null;
+
+        function stopSpeaking() {
+          speechRequestId += 1;
+          if (pendingSpeechTimer !== null) {
+            window.clearTimeout(pendingSpeechTimer);
+            pendingSpeechTimer = null;
+          }
+
+          if (currentAudioSource) {
+            currentAudioSource.stop();
+            currentAudioSource.disconnect();
+            currentAudioSource = null;
+          }
+        }
+
+        function reportSpeechError(error, requestId) {
+          if (requestId !== speechRequestId) {
+            return;
+          }
+
+          console.error("Não foi possível gerar a leitura por voz.", error);
+          stopSpeaking();
+          lastSpokenText = "";
+          lastSpokenTarget = null;
+          speechToggle.setAttribute("aria-pressed", "false");
+          speechToggle.setAttribute(
+            "aria-label",
+            "Assistente de Tela: leitura por voz indisponível",
+          );
+          speechToggle.title =
+            "Não foi possível gerar o áudio da leitura por voz.";
+          speechStatus.textContent =
+            "A leitura por voz está indisponível. Verifique se os arquivos locais da voz estão acessíveis.";
+        }
+
+        function loadFemaleVoice() {
+          if (femaleVoiceReadyPromise) {
+            return femaleVoiceReadyPromise;
+          }
+
+          let rejectLoading;
+          femaleVoiceReadyPromise = new Promise((resolve, reject) => {
+            rejectLoading = reject;
+            femaleVoiceWorker = new Worker(
+              new URL(
+                "./vendor/tiny-voca-ptbr/worker.js?v=spell-iptu-itbi",
+                document.baseURI,
+              ),
+              { type: "module" },
+            );
+            femaleVoiceWorker.addEventListener("message", ({ data }) => {
+              if (data.type === "status") {
+                if (
+                  speechToggle.getAttribute("aria-pressed") === "true"
+                ) {
+                  const progress = Number.isFinite(data.progress)
+                    ? `: ${Math.round(data.progress * 100)}%`
+                    : "";
+                  speechStatus.textContent =
+                    `${data.text}${progress}.`;
+                  speechToggle.title = speechStatus.textContent;
+                }
+                return;
+              }
+
+              if (data.type === "ready") {
+                femaleVoiceReady = true;
+                if (speechToggle.getAttribute("aria-pressed") === "true") {
+                  speechStatus.textContent = "";
+                  speechToggle.title =
+                    "Desativar leitura por voz ao passar o cursor";
+                }
+                resolve(data);
+                return;
+              }
+
+              if (data.type === "done" || data.type === "error") {
+                const request = voiceRequests.get(data.id);
+                if (request) {
+                  voiceRequests.delete(data.id);
+                  if (data.type === "error") {
+                    request.reject(new Error(data.message));
+                  } else {
+                    request.resolve({
+                      audio: data.audio,
+                      sampleRate: data.sampleRate,
+                    });
+                  }
+                } else if (data.type === "error" && !femaleVoiceReady) {
+                  rejectLoading(new Error(data.message));
+                }
+              }
+            });
+            femaleVoiceWorker.addEventListener("error", (event) => {
+              const error =
+                event.error || new Error(event.message || "Falha na voz local.");
+              if (!femaleVoiceReady) {
+                rejectLoading(error);
+              }
+              for (const [id, request] of voiceRequests) {
+                voiceRequests.delete(id);
+                request.reject(error);
+              }
+            });
+            femaleVoiceWorker.postMessage({
+              type: "load",
+              provider: "wasm",
+            });
+          });
+          return femaleVoiceReadyPromise;
+        }
+
+        async function synthesizeWithFemaleVoice(text, requestId) {
+          await loadFemaleVoice();
+          if (requestId !== speechRequestId) {
+            return null;
+          }
+
+          const id = ++voiceRequestId;
+          return new Promise((resolve, reject) => {
+            voiceRequests.set(id, { resolve, reject });
+            try {
+              femaleVoiceWorker.postMessage({
+                type: "speak",
+                id,
+                text,
+                voice: FEMALE_VOICE_INDEX,
+                speed: 1,
+              });
+            } catch (error) {
+              voiceRequests.delete(id);
+              reject(error);
+            }
+          });
+        }
+
+        async function synthesizeAndPlay(text, requestId) {
+          if (requestId !== speechRequestId) {
+            return;
+          }
+
+          speechStatus.textContent = "Gerando leitura por voz.";
+          const result = await synthesizeWithFemaleVoice(text, requestId);
+          if (!result || requestId !== speechRequestId) {
+            return;
+          }
+
+          const samples =
+            result.audio instanceof Float32Array
+              ? result.audio
+              : Float32Array.from(result.audio);
+          const audioBuffer = audioContext.createBuffer(
+            1,
+            samples.length,
+            result.sampleRate,
+          );
+          audioBuffer.getChannelData(0).set(samples);
+
+          const source = audioContext.createBufferSource();
+          source.buffer = audioBuffer;
+          source.connect(audioContext.destination);
+          source.addEventListener(
+            "ended",
+            () => {
+              if (currentAudioSource === source) {
+                currentAudioSource = null;
+              }
+              source.disconnect();
+            },
+            { once: true },
+          );
+          currentAudioSource = source;
+          source.start();
+          speechStatus.textContent = "";
+          speechToggle.title = "Desativar leitura por voz ao passar o cursor";
+        }
+
+        function speakText(text, delay = 0) {
+          const requestId = ++speechRequestId;
+          if (!femaleVoiceReady) {
+            speechStatus.textContent =
+              "Carregando a voz feminina offline. A primeira leitura pode demorar.";
+            speechToggle.title = speechStatus.textContent;
+          }
+          if (pendingSpeechTimer !== null) {
+            window.clearTimeout(pendingSpeechTimer);
+            pendingSpeechTimer = null;
+          }
+          if (currentAudioSource) {
+            currentAudioSource.stop();
+            currentAudioSource.disconnect();
+            currentAudioSource = null;
+          }
+          try {
+            audioContext ??= new AudioContextConstructor();
+          } catch (error) {
+            reportSpeechError(error, requestId);
+            return;
+          }
+
+          audioContext.resume().catch((error) => {
+            reportSpeechError(error, requestId);
+          });
+          pendingSpeechTimer = window.setTimeout(() => {
+            pendingSpeechTimer = null;
+            speechQueue = speechQueue
+              .then(() => synthesizeAndPlay(text, requestId))
+              .catch((error) => reportSpeechError(error, requestId));
+          }, delay);
+        }
+
+        function getSpeakableText(target) {
+          if (target.matches(".speech-toggle")) {
+            return "Assistente de tela. Ativada";
+          }
+
+          const weatherCard = target.closest(".weather-feature");
+          if (weatherCard) {
+            return weatherCard.innerText.replace(/\s+/g, " ").trim();
+          }
+
+          if (target.closest(".directions-map")) {
+            return "Como chegar - Mapa do Google";
+          }
+
+          if (target.closest(".portal-appearance-controls")) {
+            const visibleLabel = target.querySelector
+              ? target.querySelector(".theme-toggle-label, span")?.innerText
+              : "";
+            if (visibleLabel) {
+              return visibleLabel.replace(/\s+/g, " ").trim();
+            }
+          }
+
+          return (
+            target.getAttribute("aria-label") ||
+            target.getAttribute("alt") ||
+            target.getAttribute("title") ||
+            ("value" in target ? target.value : "") ||
+            target.innerText ||
+            ""
+          )
+            .replace(/\s+/g, " ")
+            .trim();
+        }
+
+        function getSpeakableTarget(element) {
+          return (
+            element.closest(semanticSpeakableSelector) ||
+            element.closest(speakableSelector)
+          );
+        }
+
+        function readHoveredContent(event) {
+          if (speechToggle.getAttribute("aria-pressed") !== "true") {
+            return;
+          }
+
+          if (!(event.target instanceof Element)) {
+            return;
+          }
+
+          let target = getSpeakableTarget(event.target);
+          let text = target ? getSpeakableText(target) : "";
+
+          while (target && !text) {
+            target = target.parentElement
+              ? getSpeakableTarget(target.parentElement)
+              : null;
+            text = target ? getSpeakableText(target) : "";
+          }
+
+          text = text.replace(/\bon-line\b/gi, "on-láine");
+
+          if (
+            target &&
+            target.closest(".portal-appearance-controls") &&
+            !(target instanceof HTMLButtonElement)
+          ) {
+            return;
+          }
+
+          if (
+            !target ||
+            !text ||
+            text === lastSpokenText
+          ) {
+            return;
+          }
+
+          lastSpokenText = text;
+          lastSpokenTarget = target;
+          speakText(text);
+        }
+
+        speechToggle.addEventListener("click", () => {
+          const isEnabled = speechToggle.getAttribute("aria-pressed") !== "true";
+          speechToggle.setAttribute("aria-pressed", String(isEnabled));
+          speechToggle.setAttribute(
+            "aria-label",
+            `Assistente de Tela: ${isEnabled ? "desativar" : "ativar"} leitura por voz`,
+          );
+          speechToggle.title = isEnabled
+            ? "Desativar leitura por voz ao passar o cursor"
+            : "Ativar leitura por voz ao passar o cursor";
+
+          if (isEnabled) {
+            const instruction = "Assistente de tela. Ativada";
+            lastSpokenText = instruction;
+            lastSpokenTarget = null;
+            speechStatus.textContent =
+              "Carregando a voz feminina offline. A primeira leitura pode demorar.";
+            speechToggle.title = speechStatus.textContent;
+            speakText(instruction);
+          } else {
+            stopSpeaking();
+            lastSpokenText = "";
+            lastSpokenTarget = null;
+            speechStatus.textContent = "";
+          }
+        });
+
+        document.addEventListener("pointerover", readHoveredContent);
+        document.addEventListener("focusin", readHoveredContent);
+        document.addEventListener("pointerout", (event) => {
+          if (!(event.target instanceof Element) || !lastSpokenTarget) {
+            return;
+          }
+
+          const target = getSpeakableTarget(event.target);
+          const relatedTarget =
+            event.relatedTarget instanceof Node ? event.relatedTarget : null;
+
+          if (
+            target === lastSpokenTarget &&
+            !target.contains(relatedTarget)
+          ) {
+            lastSpokenText = "";
+            lastSpokenTarget = null;
+          }
+        });
+      }
 
       function setDropdownOpen(dropdown, isOpen) {
         dropdown.container.classList.toggle("open", isOpen);
