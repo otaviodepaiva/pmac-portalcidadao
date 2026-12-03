@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portal Cidadão</title>
-    <link rel="stylesheet" href="css/style.css?v=58" />
+    <link rel="stylesheet" href="css/style.css?v=61" />
     <!-- Ícones do Font Awesome -->
     <link
       rel="stylesheet"
@@ -603,30 +603,27 @@
         <section class="portal-dashboard-grid" aria-label="Destaques do portal">
           <section
             class="portal-panel directions-panel"
-            aria-labelledby="directions-title"
+            aria-label="Como chegar a Arraial do Cabo"
           >
-            <div class="portal-panel-heading">
-              <h2 id="directions-title">Como chegar</h2>
-            </div>
-            <div class="directions-map" aria-label="Como chegar - Mapa do Google">
-              <iframe
-                title="Como chegar - Mapa do Google"
-                aria-label="Como chegar - Mapa do Google"
-                src="https://www.google.com/maps?q=-22.9667,-42.0267&amp;z=15&amp;output=embed"
+            <div class="directions-map">
+              <img
+                class="directions-map-image"
+                src="img/como-chegar-arraial-do-cabo-card.png"
+                alt="Ilustração em camadas de papel com mapa de Arraial do Cabo e indicações para carro, ônibus e avião."
                 loading="lazy"
-                referrerpolicy="no-referrer"
-                allowfullscreen
-              ></iframe>
+                decoding="async"
+              >
             </div>
-            <a
-              class="directions-map-link"
-              href="https://www.google.com/maps/search/?api=1&amp;query=-22.9667%2C-42.0267"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Abrir mapa
-              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-            </a>
+            <div class="directions-route-card">
+              <a
+                class="directions-route-button"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=-22.9667%2C-42.0267"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Clique e calcule sua rota no Google Maps
+              </a>
+            </div>
           </section>
 
           <a
@@ -648,6 +645,98 @@
               class="weather-feature"
               aria-labelledby="weather-title"
             >
+              <div class="weather-scene" aria-hidden="true">
+                <svg
+                  class="weather-scene-art"
+                  viewBox="0 0 1152 768"
+                  preserveAspectRatio="xMidYMid slice"
+                  focusable="false"
+                >
+                  <defs>
+                    <filter id="weather-paper-shadow" x="-30%" y="-30%" width="160%" height="170%">
+                      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#123e5b" flood-opacity=".28" />
+                    </filter>
+                    <filter id="weather-paper-highlight" x="-20%" y="-20%" width="140%" height="150%">
+                      <feDropShadow dx="0" dy="-2" stdDeviation="2" flood-color="#ffffff" flood-opacity=".55" />
+                    </filter>
+                    <linearGradient id="weather-cliff-back" x1="0" y1="0" x2="0" y2="1">
+                      <stop class="weather-scene__cliff-back-top" offset="0" />
+                      <stop class="weather-scene__cliff-back-bottom" offset="1" />
+                    </linearGradient>
+                    <linearGradient id="weather-cliff-mid" x1="0" y1="0" x2="0" y2="1">
+                      <stop class="weather-scene__cliff-mid-top" offset="0" />
+                      <stop class="weather-scene__cliff-mid-bottom" offset="1" />
+                    </linearGradient>
+                    <linearGradient id="weather-sea-back" x1="0" y1="0" x2="0" y2="1">
+                      <stop class="weather-scene__sea-back-top" offset="0" />
+                      <stop class="weather-scene__sea-back-bottom" offset="1" />
+                    </linearGradient>
+                    <linearGradient id="weather-sea-mid" x1="0" y1="0" x2="0" y2="1">
+                      <stop class="weather-scene__sea-mid-top" offset="0" />
+                      <stop class="weather-scene__sea-mid-bottom" offset="1" />
+                    </linearGradient>
+                    <linearGradient id="weather-sea-front" x1="0" y1="0" x2="0" y2="1">
+                      <stop class="weather-scene__sea-front-top" offset="0" />
+                      <stop class="weather-scene__sea-front-bottom" offset="1" />
+                    </linearGradient>
+                  </defs>
+                  <g class="weather-scene__sun" transform="translate(-160 0)" filter="url(#weather-paper-shadow)">
+                    <path class="weather-scene__sun-rays" d="M802 46 821 95 865 67 857 119 910 116 875 155 922 179 868 192 891 240 841 222 829 275 800 231 764 269 758 216 706 233 730 186 678 170 724 142 691 100 744 108 751 55 785 95Z" />
+                    <circle class="weather-scene__sun-disc" cx="802" cy="158" r="63" />
+                    <circle class="weather-scene__sun-core" cx="802" cy="158" r="48" />
+                  </g>
+                  <g class="weather-scene__stars">
+                    <path d="m470 50 5 13 13 5-13 5-5 13-5-13-13-5 13-5Zm104 102 4 10 10 4-10 4-4 10-4-10-10-4 10-4Zm160-111 4 10 10 4-10 4-4 10-4-10-10-4 10-4Zm-18 133 3 8 8 3-8 3-3 8-3-8-8-3 8-3Zm-126-119 3 8 8 3-8 3-3 8-3-8-8-3 8-3Zm191 80 4 9 9 4-9 4-4 9-4-9-9-4 9-4Zm-297 103 3 8 8 3-8 3-3 8-3-8-8-3 8-3Zm381-192 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" />
+                    <circle cx="440" cy="112" r="4" />
+                    <circle cx="505" cy="180" r="3" />
+                    <circle cx="540" cy="103" r="4" />
+                    <circle cx="585" cy="220" r="3" />
+                    <circle cx="620" cy="58" r="3" />
+                    <circle cx="710" cy="205" r="4" />
+                    <circle cx="760" cy="62" r="3" />
+                    <circle cx="820" cy="57" r="4" />
+                    <circle cx="915" cy="105" r="3" />
+                    <circle cx="1000" cy="78" r="4" />
+                    <circle cx="1080" cy="205" r="3" />
+                  </g>
+                  <g class="weather-scene__moon" transform="translate(675 126) scale(1.2)" filter="url(#weather-paper-shadow)">
+                    <path class="weather-scene__moon-paper" d="M29-48a56 56 0 1 0 25 91A48 48 0 0 1 29-48Z" />
+                    <circle class="weather-scene__moon-crater" cx="-15" cy="-13" r="6" />
+                    <circle class="weather-scene__moon-crater" cx="-30" cy="14" r="4" />
+                    <path class="weather-scene__moon-highlight" d="M-19-40a43 43 0 0 0-23 42" />
+                  </g>
+                  <g class="weather-scene__clouds">
+                    <g class="weather-scene__cloud weather-scene__cloud--front" transform="translate(320 248) scale(1.02)">
+                      <path class="weather-scene__cloud-shadow" d="M35 83h211c31 0 46-17 46-39 0-23-20-40-45-40-10-29-39-49-73-49-37 0-65 24-74 57-32-3-57 14-57 39 0 19 7 32 15 32Z" transform="translate(0 10)" />
+                      <path class="weather-scene__cloud-paper" d="M35 83h211c31 0 46-17 46-39 0-23-20-40-45-40-10-29-39-49-73-49-37 0-65 24-74 57-32-3-57 14-57 39 0 19 7 32 15 32Z" />
+                      <path class="weather-scene__cloud-light" d="M36 77h208c20 0 33-10 38-23" />
+                    </g>
+                  </g>
+                  <g class="weather-scene__precipitation weather-scene__precipitation--rain">
+                    <path d="m485 381-12 27m55-21-12 29m56-20-12 28m55-14-12 28m54-14-12 28m55-15-12 28m56-15-12 28m55-12-12 28m-298 9-12 27m55-21-12 29m56-20-12 28m55-14-12 28m54-14-12 28m55-15-12 28m56-15-12 28m55-12-12 28" />
+                  </g>
+                  <g class="weather-scene__precipitation weather-scene__precipitation--snow">
+                    <path d="M486 379v26m-11-13h22m-19-9 16 18m0-18-16 18m63 10v26m-11-13h22m-19-9 16 18m0-18-16 18m67 9v26m-11-13h22m-19-9 16 18m0-18-16 18m61-60v26m-11-13h22m-19-9 16 18m0-18-16 18m61 28v26m-11-13h22m-19-9 16 18m0-18-16 18" />
+                  </g>
+                  <g class="weather-scene__lightning" filter="url(#weather-paper-shadow)">
+                    <path d="m697 359-35 77h31l-17 66 61-91h-34l25-52Z" />
+                  </g>
+                  <g class="weather-scene__fog">
+                    <path d="M82 385h391M132 417h338M170 449h342" />
+                  </g>
+                  <path class="weather-scene__island-back" d="M0 469c108-38 190-35 279-16 87 19 141-28 225-39 76-10 133 21 201 17 70-5 104-42 166-36 60 5 97 40 155 28 51-11 88-6 126-17v194H0Z" filter="url(#weather-paper-shadow)" />
+                  <path class="weather-scene__island-mid" d="M0 491c106-36 192-31 278-14 85 17 146-22 231-34 75-10 128 15 198 12 77-4 113-35 171-31 61 4 100 33 153 18 48-13 85-9 121-16v180H0Z" filter="url(#weather-paper-shadow)" />
+                  <path class="weather-scene__island-light" d="M20 480c94-29 168-22 248-7 91 17 151-21 239-34 76-11 131 15 200 11m29 0c79-5 112-34 172-29 58 5 95 31 146 16 35-10 62-9 91-11" />
+                  <path class="weather-scene__shore" d="M0 526c132-32 209-12 310 5 139 24 214-43 359-25 117 15 195-10 281-30 78-18 134-13 202 15v277H0Z" />
+                  <path class="weather-scene__sea-back" d="M0 500c143 34 203-24 353 3 130 23 194 59 342 28 161-33 265-29 457 7v230H0Z" />
+                  <path class="weather-scene__sea-mid" d="M0 569c141-31 228 33 379 7 125-22 210-37 337-7 171 40 275 1 436-20v219H0Z" />
+                  <path class="weather-scene__sea-front" d="M0 640c153 39 260-32 409-8 140 23 215 54 363 24 134-27 259-25 380 10v102H0Z" />
+                  <path class="weather-scene__wave weather-scene__wave--one" d="M45 556c60-16 111-16 165-4m99 15c59-13 104-10 155 7m118 3c54-16 105-16 161-3m103 12c59-14 107-12 164 5" />
+                  <path class="weather-scene__wave weather-scene__wave--two" d="M91 615c49-11 84-9 125 3m105 25c51-13 99-12 148 2m99-19c58-14 101-10 145 5m92 20c55-13 104-12 148 2" />
+                  <path class="weather-scene__wave weather-scene__wave--three" d="M36 690c57-11 108-10 157 4m127-1c47-11 95-9 136 5m112 6c57-13 105-8 153 5m113-8c48-9 92-8 134 4" />
+                  <path class="weather-scene__foam" d="M0 536c118 31 189 15 292 21 85 5 138 29 221 24m188-10c109 4 156-31 259-38 70-5 129 1 192 18" />
+                </svg>
+              </div>
               <div class="weather-main">
                 <header class="weather-card-header">
                   <div>
@@ -727,7 +816,7 @@
                     <dd id="weather-sunrise">--:--</dd>
                   </div>
                   <div>
-                    <dt><i class="fa-solid fa-moon" aria-hidden="true"></i> Pôr do sol</dt>
+                    <dt><i class="fa-solid fa-sun" aria-hidden="true"></i> Pôr do sol</dt>
                     <dd id="weather-sunset">--:--</dd>
                   </div>
                   <div>
@@ -2048,7 +2137,7 @@
           }
 
           if (target.closest(".directions-map")) {
-            return "Como chegar - Mapa do Google";
+            return "Ilustração de como chegar a Arraial do Cabo";
           }
 
           if (target.closest(".portal-appearance-controls")) {

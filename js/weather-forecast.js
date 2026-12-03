@@ -11,7 +11,18 @@
     timezone: "America/Sao_Paulo",
   }).toString();
 
+  // ICON supplies current conditions; best-match remains for the full forecast.
+  const currentApiUrl = new URL(apiUrl);
+  currentApiUrl.searchParams.set("models", "icon_seamless");
+  currentApiUrl.searchParams.set(
+    "current",
+    "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl,precipitation,rain,showers",
+  );
+  currentApiUrl.searchParams.delete("daily");
+  currentApiUrl.searchParams.delete("forecast_days");
+
   const elements = {
+    feature: document.querySelector(".weather-feature"),
     date: document.getElementById("weather-date"),
     current: document.getElementById("weather-current"),
     icon: document.getElementById("weather-current-icon"),
@@ -188,6 +199,15 @@
     ].join(" ");
   };
 
+  const setWeatherScene = (element, code, isDay, windSpeed) => {
+    const sceneClasses = illustrationClasses(code, isDay, windSpeed)
+      .slice(1)
+      .map((className) =>
+        className.replace("weather-illustration--", "weather-feature--"),
+      );
+    element.className = ["weather-feature", ...sceneClasses].join(" ");
+  };
+
   const createForecastIllustration = (code, windSpeed) => {
     const wrapper = document.createElement("span");
     wrapper.className = "weather-forecast-icon";
@@ -263,7 +283,10 @@
     link.href = "https://open-meteo.com/";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Dados: Open-Meteo";
+    const icon = document.createElement("i");
+    icon.className = "fa-solid fa-database";
+    icon.setAttribute("aria-hidden", "true");
+    link.append(icon, document.createTextNode(" Dados: Open-Meteo"));
     return link;
   };
 
@@ -297,6 +320,9 @@
       "weather_code",
       "wind_speed_10m",
       "pressure_msl",
+      "precipitation",
+      "rain",
+      "showers",
     ];
     if (
       currentFields.some(
@@ -372,6 +398,12 @@
       day: "numeric",
       month: "long",
     }).format(new Date(`${data.daily.time[0]}T12:00:00`));
+    setWeatherScene(
+      elements.feature,
+      data.current.weather_code,
+      data.current.is_day === 1,
+      data.current.wind_speed_10m,
+    );
     setCurrentIllustration(
       elements.icon,
       data.current.weather_code,
@@ -406,11 +438,21 @@
     elements.current.setAttribute("aria-busy", "true");
     elements.status.textContent = "Carregando dados meteorológicos...";
     try {
-      const response = await fetch(apiUrl);
-      if (!response.ok) {
-        throw new Error(`A consulta meteorológica falhou (${response.status}).`);
+      const [forecastResponse, currentResponse] = await Promise.all([
+        fetch(apiUrl),
+        fetch(currentApiUrl),
+      ]);
+      if (!forecastResponse.ok || !currentResponse.ok) {
+        const status = !forecastResponse.ok
+          ? forecastResponse.status
+          : currentResponse.status;
+        throw new Error(`A consulta meteorológica falhou (${status}).`);
       }
-      const data = await response.json();
+      const [forecastData, currentData] = await Promise.all([
+        forecastResponse.json(),
+        currentResponse.json(),
+      ]);
+      const data = { ...forecastData, current: currentData.current };
       validateForecast(data);
       renderForecastData(data);
     } catch (error) {
